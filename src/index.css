@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom Properties ──────────────────────────────── */
+:root {
+  --primary:    #0B6E8F;
+  --primary-dk: #085070;
+  --accent:     #14b8a6;
+  --bg:         #F0F9FF;
+  --shadow:     0 4px 24px rgba(11, 110, 143, 0.1);
+  --shadow-md:  0 8px 32px rgba(11, 110, 143, 0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  color: #1e293b;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+/* ─── Component Layer ────────────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
+  }
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200;
+  }
+  .btn-accent {
+    @apply bg-teal-500 hover:bg-teal-600 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden;
+  }
+  .section-title {
+    @apply font-heading text-3xl md:text-4xl font-bold text-primary-600;
+  }
+  .input-field {
+    @apply w-full border border-slate-200 rounded-xl px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition-all duration-200 bg-white;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium;
+  }
+}
+
+/* ─── Swiper overrides ───────────────────────────────── */
+.swiper-button-next,
+.swiper-button-prev {
+  color: white !important;
+  background: rgba(11,110,143,0.7);
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50%;
+}
+.swiper-button-next::after,
+.swiper-button-prev::after { font-size: 16px !important; font-weight: bold; }
+.swiper-pagination-bullet { background: white !important; opacity: 0.6; width: 10px; height: 10px; }
+.swiper-pagination-bullet-active {
+  opacity: 1 !important; width: 30px !important;
+  border-radius: 5px; transition: all 0.3s ease;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+/* ─── Utilities ──────────────────────────────────────── */
+.hero-gradient {
+  background: linear-gradient(135deg, #042638 0%, #085070 40%, #0B6E8F 70%, #0d9488 100%);
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.hover-lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.modal-backdrop { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.star-filled { color: #f59e0b; }
+.star-empty  { color: #d1d5db; }
+
+/* ─── Dark mode ─────────────────────────────────────── */
+.dark body { background-color: #0f172a; color: #e2e8f0; }
+.dark .bg-white  { background-color: #1e293b !important; }
+.dark .text-slate-800 { color: #f1f5f9 !important; }
+.dark .text-slate-600 { color: #cbd5e1 !important; }
+.dark .text-slate-500 { color: #94a3b8 !important; }
+.dark .border-slate-100,
+.dark .border-slate-200 { border-color: #334155 !important; }
+.dark .bg-slate-50  { background-color: #1e293b !important; }
+.dark .bg-slate-100 { background-color: #334155 !important; }
+.dark .card { background-color: #1e293b; }
+.dark .input-field { background-color: #1e293b; border-color: #475569; color: #f1f5f9; }
+.dark nav.fixed { background-color: rgba(15,23,42,0.95) !important; }
