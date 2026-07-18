@@ -1,6 +1,6 @@
 # 🏥 DocAppoint – Doctor Appointment Manager
 
-**Live Site:** https://your-docappoint.vercel.app
+Live Site:
 
 > A full-stack doctor appointment booking platform built with React, Firebase, Node.js, and MongoDB.
 
